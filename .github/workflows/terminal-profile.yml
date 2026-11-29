@@ -1,0 +1,37 @@
+name: Terminal profile
+on:
+  push:
+    branches: [main, feat/terminal-profile]
+    paths:
+      - scripts/generate_profile.py
+      - .github/workflows/terminal-profile.yml
+      - README.md
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: terminal-profile-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python scripts/generate_profile.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit generated SVGs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/profile-dark.svg assets/profile-light.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh terminal profile"
+            git push
+          fi
