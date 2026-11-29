@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-dark.svg">
+  <img alt="Terminal profile of nsvk13" src="./assets/profile-light.svg">
+</picture>
+
 ### My own projects
 
 - [yed-extension](https://github.com/nsvk13/yed-extension) (WIP) — VSCode extension for encrypting and decrypting sensitive data in YAML files 
